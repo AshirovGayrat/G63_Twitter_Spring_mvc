@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Post create page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
+</head>
+<body>
+
+<form method="post" enctype="multipart/form-data">
+
+  <div class="mb-3">
+    <label for="fn" class="form-label">Title</label>
+    <input type="text" class="form-control" id="fn" aria-describedby="emailHelp" name="title">
+  </div>
+
+  <div class="mb-3">
+    <label for="f" class="form-label">Upload file</label>
+    <input type="file" class="form-control" id="f" aria-describedby="emailHelp" name="file">
+  </div>
+
+  <button type="submit" class="btn-solid theme-primary">Post</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"  >
+<head>
+    <meta charset="UTF-8">
+    <title>USer list</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
+</head>
+<body>
+
+
+<table class="table">
+    <thead>
+    <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Full name</th>
+        <th scope="col">Username</th>
+        <th scope="col">Status</th>
+        <th scope="col">Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="user: ${users}" >
+        <td th:text="${user.id()}" ></td>
+        <td th:text="${user.fullName()}" ></td>
+        <td th:text="${user.username()}" ></td>
+        <td th:text="${user.status()}" ></td>
+        <td th:if="${ user.status() eq 'ACTIVE' }" >
+            <a class="btn-solid theme-danger" th:href="@{/admin/block/user/{id} (id=${user.id()}) }" >Block</a>
+        </td>
+        <td th:if="${ user.status() eq 'BLOCKED' }" >
+            <a class="btn-solid theme-success" th:href="@{/admin/active/user/{id} (id=${user.id()}) }" >ACTIVE</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+
+</body>
+</html>
